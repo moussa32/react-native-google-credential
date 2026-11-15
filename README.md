@@ -2,6 +2,8 @@
 
 Open-source Google credential sign-in for React Native and Expo applications.
 
+[Documentation](https://react-native-google-credential.vercel.app) · [npm package](https://www.npmjs.com/package/@pricava/react-native-google-credential)
+
 Use one typed API to acquire a Google ID token across Android, iOS, and web:
 
 - **Android:** Credential Manager with Google ID credentials.
