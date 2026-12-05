@@ -69,6 +69,33 @@ Expo Go's native app cannot load custom native modules. Use Expo web to test the
 web implementation or an Expo development build to test Android Credential
 Manager and native Google Sign-In on iOS.
 
+## Browser login (1.1.0)
+
+For explicit browser sign-in, render Google's official button directly in the
+page. Existing root API calls continue to use One Tap on web, which can be
+unavailable when there is no Google session or prompts are disabled.
+
+```tsx
+import { GoogleSignInButton, createSupabaseGoogleAuth } from
+  '@pricava/react-native-google-credential/web';
+
+// Create once or memoize in React. Keep native screens on existing entry points.
+const authenticate = createSupabaseGoogleAuth({ supabase, webClientId });
+
+<GoogleSignInButton
+  authenticate={authenticate}
+  onSuccess={({ data, error }) => { /* Check error, then use data.session. */ }}
+  onError={(error) => { /* Handle acquisition/thrown exchange errors. */ }}
+/>;
+```
+
+The browser entry point also provides Clerk and generic Firebase adapter factories,
+a non-React renderer, structured errors and explicit server-side redirect mode.
+It adds no fallback dialog. Safari One Tap ITP support defaults to enabled.
+For iOS browsers, follow Google's redirect requirement and the server-side session
+handoff in the [web guide](https://react-native-google-credential.vercel.app/docs/web).
+Popup callbacks alone do not guarantee iOS browser support.
+
 ## Authentication adapters
 
 Many authentication providers default to browser-based social OAuth in React

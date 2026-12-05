@@ -9,8 +9,7 @@ function getReactNativeModule() {
   return (
     NativePricavaGoogleCredential ??
     (NativeModules[MODULE_NAME] as
-      | PricavaGoogleCredentialNativeModule
-      | undefined)
+      PricavaGoogleCredentialNativeModule | undefined)
   );
 }
 

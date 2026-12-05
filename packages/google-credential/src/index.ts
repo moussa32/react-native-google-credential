@@ -8,6 +8,8 @@ import type {
 } from "./types";
 
 export * from "./types";
+export { GoogleCredentialError } from "./errors";
+export type { GoogleCredentialErrorCode } from "./errors";
 
 const DEFAULT_ANDROID_FLOW: AndroidGoogleCredentialFlow = "sign-in-button";
 const DEFAULT_ANDROID_ACCOUNT_FILTER: AndroidGoogleCredentialAccountFilter =
@@ -71,6 +73,7 @@ export function resolveGoogleCredentialOptions(
       options.android?.autoSelect ?? DEFAULT_ANDROID_AUTO_SELECT,
     webAutoSelect: options.web?.autoSelect ?? DEFAULT_WEB_AUTO_SELECT,
     webUseFedCm: options.web?.useFedCm ?? DEFAULT_WEB_USE_FED_CM,
+    webItpSupport: options.web?.itpSupport ?? true,
   };
 }
 

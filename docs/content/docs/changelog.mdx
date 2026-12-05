@@ -4,6 +4,38 @@ description: Package releases, compatibility changes, and migration notes.
 icon: ScrollText
 ---
 
+## 1.1.0 - 2026-12-05
+
+### Added
+
+- Explicit Google-rendered browser button API and an SSR-safe React component.
+- A browser-only entry point with Supabase, Clerk, generic Firebase JavaScript
+  SDK and custom-provider factories that preserve nonce and result contracts.
+- Explicit server-side redirect integration for iOS browser deployments.
+- Structured web acquisition errors, cancellation and request ownership guards.
+- Unit, component, native-adapter contract and Chrome/Brave/WebKit browser tests.
+
+### Fixed
+
+- Enabled configurable upgraded One Tap support for Safari/ITP browsers.
+- Preserved credential callbacks when Google reports credential-returned dismissal.
+- Bounded script loading, allowed failed-load retries and cleaned up pending work.
+
+### Migration
+
+- Existing APIs retain native behavior and web One Tap behavior. To resolve
+  One Tap-only login failures, adopt the official browser button via the new
+  [web integration](/docs/web). No fallback dialog is added.
+- Browser popup and server redirect modes have different session handoffs;
+  follow the iOS browser guidance before claiming compatibility on iOS.
+- Native SDK dependencies and Firebase supported versions remain unchanged.
+
+## 1.0.4 - 2026-10-16
+
+### Fixed
+
+- Read the host application's Android compile SDK with a fallback to API 35.
+
 ## 1.0.3 - 2026-10-12
 
 ### Changed

@@ -245,3 +245,11 @@ Current integrations:
 ## License
 
 MIT
+
+## Browser sign-in in 1.1.0
+
+Use the explicit Google-rendered button from `@pricava/react-native-google-credential/web`
+for browser login. It includes provider-neutral, Supabase, Clerk and generic Firebase
+adapters, Safari ITP support, and structured browser errors. Existing native APIs
+remain compatible. See [the web guide](docs/content/docs/web.mdx) for migration
+and the separate server redirect handoff required by iOS browsers.

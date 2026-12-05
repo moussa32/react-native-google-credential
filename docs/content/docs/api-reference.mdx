@@ -40,6 +40,7 @@ type GoogleCredentialOptions = {
   web?: {
     autoSelect?: boolean;
     useFedCm?: boolean;
+    itpSupport?: boolean;
   };
 };
 ```
@@ -52,6 +53,7 @@ android.accountFilter = 'authorized-first';
 android.autoSelect = true;
 web.autoSelect = true;
 web.useFedCm = true;
+web.itpSupport = true;
 ```
 
 ## Result
@@ -99,3 +101,12 @@ the platform supports it.
 | `android.autoSelect` | Supported | Ignored | Ignored |
 | `web.autoSelect` | Ignored | Ignored | Supported |
 | `web.useFedCm` | Ignored | Ignored | Supported |
+
+## Browser button APIs (1.1.0)
+
+See [Web](/docs/web) for `GoogleSignInButton`, `renderGoogleSignInButton`,
+`requestGoogleCredentialFromButton`, browser adapter factories, and the optional
+per-call `requestCredential` strategy. All web options are ignored by native SDKs.
+
+`web.itpSupport` controls One Tap ITP support and defaults to `true`.
+Structured browser error codes are documented in [Troubleshooting](/docs/troubleshooting).

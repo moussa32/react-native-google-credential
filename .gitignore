@@ -64,3 +64,8 @@ IMPLEMENTATION.md
 # Package manager
 package-lock.json
 yarn.lock
+
+# Browser verification artifacts
+**/test-results/
+**/playwright-report/
+*.tgz

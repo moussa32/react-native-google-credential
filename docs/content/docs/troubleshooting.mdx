@@ -104,3 +104,25 @@ npx expo run:android
 ```
 
 Use `npx expo start --web` to continue testing the web implementation.
+
+## Structured browser acquisition errors (1.1.0)
+
+Catch `GoogleCredentialError` from the package root or `/web`. Its `code`
+provides a stable category and `reason` preserves Google's reported reason:
+
+| Code | Meaning |
+| --- | --- |
+| `prompt_unavailable` | One Tap cannot be displayed; offer the explicit button in the page. |
+| `cancelled` | User dismissal, cancellation, or an aborted component/request. |
+| `configuration_error` | Missing/invalid client, origin, secure transport, or button configuration. |
+| `script_load_failed` | GIS failed to load or exceeded its 15-second load timeout. |
+| `timeout` | A requested credential was not received within two minutes. |
+| `request_in_progress` | Another credential request or button owns the page-global GIS client. |
+| `missing_credential` | Google called back without a credential. |
+| `unavailable` | A web-only API was called outside a browser. |
+| `unknown` | An unrecognized Google reason. |
+
+Native SDK errors and authentication-provider exchange errors keep their existing
+contracts; they are not reclassified as browser acquisition errors. Never infer
+that `opt_out_or_no_session` identifies one specific browser setting: it cannot
+distinguish a missing Google session from an opt-out or restricted session access.

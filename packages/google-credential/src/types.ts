@@ -1,8 +1,6 @@
 export type AndroidGoogleCredentialFlow = "credential" | "sign-in-button";
 
-export type AndroidGoogleCredentialAccountFilter =
-  | "all"
-  | "authorized-first";
+export type AndroidGoogleCredentialAccountFilter = "all" | "authorized-first";
 
 export type GoogleCredentialAndroidOptions = {
   flow?: AndroidGoogleCredentialFlow;
@@ -13,6 +11,8 @@ export type GoogleCredentialAndroidOptions = {
 export type GoogleCredentialWebOptions = {
   autoSelect?: boolean;
   useFedCm?: boolean;
+  /** Enable Google's upgraded One Tap experience on ITP browsers. Default: true. */
+  itpSupport?: boolean;
 };
 
 export type GoogleCredentialOptions = {
@@ -32,6 +32,7 @@ export type ResolvedGoogleCredentialOptions = {
   androidAutoSelect: boolean;
   webAutoSelect: boolean;
   webUseFedCm: boolean;
+  webItpSupport?: boolean;
 };
 
 export type GoogleCredentialResult = {

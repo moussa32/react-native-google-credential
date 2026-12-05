@@ -25,7 +25,9 @@ export type GoogleCredentialResultSpec = {
 
 export interface Spec extends TurboModule {
   isAvailableAsync(): Promise<boolean>;
-  signInAsync(options: GoogleCredentialOptionsSpec): Promise<GoogleCredentialResultSpec>;
+  signInAsync(
+    options: GoogleCredentialOptionsSpec,
+  ): Promise<GoogleCredentialResultSpec>;
   clearCredentialStateAsync(): Promise<void>;
 }
 
