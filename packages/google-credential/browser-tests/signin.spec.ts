@@ -48,7 +48,7 @@ test("actual Google-rendered signed-out button", async ({ page }, testInfo) => {
     page
       .frameLocator("iframe")
       .getByText(/Google/, { exact: false })
-      .last(),
+      .first(),
   ).toBeVisible();
   await page.screenshot({
     path: testInfo.outputPath("google-button.png"),
